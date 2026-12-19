@@ -12,104 +12,30 @@ flowchart LR
   style C fill:#28221e,stroke:#28221e,color:#ffffff
 ```
 
-**Suggested evaluation** — Check whether a reviewer can locate the supporting passage. Track unsupported claims and retrieval misses separately.
+## Where to start
 
-Ask questions about uploaded PDFs and inspect the retrieved excerpts in Streamlit.
-## Why GemmaDoc?
+```bash
+git clone https://github.com/krsatyam90/Generative-Q-A-Interactive-Document-Assistant.git gemmadoc
+cd gemmadoc
+```
 
-    Manual Document Search is Outdated
-    Parsing through large documents manually is time-consuming and inefficient. GemmaDoc automates this process, giving you instant insights.
+Open the [document Q&A notebook](Generative_Q%26A_Interactive_Document_Assistantipynb.ipynb) and review the [interface preview](overlook.png). The notebook is the entry point. Install the dependencies in an isolated notebook environment using the filename in this repository.
 
-    Context-Aware Q&A
-    Get accurate answers based on the context of your documents, thanks to advanced vector embeddings and cutting-edge AI models.
+```bash
+python -m pip install -r Requrement.txt
+```
 
-    Interactive and Scalable
-    With a user-friendly interface, GemmaDoc is perfect for researchers, professionals, and developers seeking streamlined document analysis.
+The workflow uses LangChain to load PDF pages, Google embeddings to represent passages, FAISS to retrieve them and ChatGroq to draft the response. Configure GROQ_API_KEY and GOOGLE_API_KEY privately. Use public sample documents because text can leave your machine. Review notebook cells before running any sharing or tunnel commands.
 
-## How It Works
-Pipeline Overview
+## A two-question test
 
-    Document Upload & Parsing
-        Upload your PDFs, which are processed using LangChain's PyPDFLoader.
-        Text is split into manageable chunks for efficient querying.
+Create a one-page policy with the sentence “Returns are accepted within 14 days of delivery.”
 
-    Vector Embedding
-        Generate vector representations of document content using Google Generative AI Embeddings for high-quality semantic understanding.
+| Ask | What a reviewer should see |
+| --- | --- |
+| How long do I have to return an item? | 14 days from delivery, with the original passage |
+| Who pays for return shipping? | A clear statement that the page leaves this unspecified |
 
-    Vector Store Creation
-        Store the embedded vectors in a FAISS vector database to enable fast and accurate similarity searches.
+If the right passage is absent, inspect retrieval first. If it appears beside an invented shipping rule, focus on the answer step. Score these failures separately.
 
-    Question Processing
-        Input your question in natural language.
-        The system retrieves the most relevant document chunks using semantic search.
-
-    Response Generation
-        An AI model (powered by ChatGroq) processes the context and crafts a detailed, accurate response.
-
-    Answer Presentation
-        View the answer along with the most relevant document snippets for transparency and reliability.
-
-## What’s Under the Hood?
-Key Technologies
-
-    LangChain: The backbone for document loading, chunking, and chaining AI responses.
-    Google Generative AI Embeddings: Provides state-of-the-art vector embeddings for semantic search.
-    FAISS: Ensures fast and scalable vector searches.
-    Streamlit: Delivers an intuitive and interactive web app interface.
-    ngrok: Exposes the local app to the web, enabling seamless sharing and access.
-
-## Features
-
-    🗂 Document Upload
-        Easily upload multiple PDFs for analysis.
-
-    💡 Intelligent Q&A
-        Get concise, context-aware answers in seconds.
-
-    📚 Contextual Transparency
-        See the relevant sections of the document used to generate the answer.
-
-    ⚡️ Fast Response Time
-        Optimized pipeline ensures quick and accurate results.
-
-    🌐 Public Access
-        Run the app anywhere using ngrok for remote sharing.
-
-## Quick Start
-
-    Clone the repository:
-
-git clone https://github.com/krsatyam90/Generative-Q-A-Interactive-Document-Assistant
-
-Install the dependencies:
-
-pip install -r requirements.txt
-
-Set up your environment variables in a .env file:
-
-GROQ_API_KEY=your_groq_api_key
-GOOGLE_API_KEY=your_google_api_key
-
-Run the app locally:
-
-streamlit run app.py
-
-Use ngrok to expose your app:
-
-    ngrok http 8501
-
-## Use Cases
-
-    Researchers: Analyze lengthy reports or research papers efficiently.
-    Professionals: Quickly find critical insights from legal, financial, or technical documents.
-    Developers: Explore how to integrate AI-driven Q&A into your workflows.
-
-## Future Enhancements
-
-    Adding support for multiple file types (e.g., Word, Excel).
-    Enhancing response accuracy with hybrid AI models.
-    Implementing user authentication for secure access.
-
-## Contributing
-
-We welcome contributions! Fork the repo, make your changes, and submit a pull request. Let’s make document interaction smarter together.
+[Explore a related simulation on stale citations](https://github.com/krsatyam90/product-portfolio/tree/main/projects/claim-check)
