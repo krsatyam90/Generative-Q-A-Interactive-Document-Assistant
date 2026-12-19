@@ -1,7 +1,21 @@
-🚀 GemmaDoc: AI-Powered Document Q&A
+# GemmaDoc
 
-Unleash the power of Generative AI and LangChain to transform how you interact with documents. With GemmaDoc, upload your PDFs, ask natural language questions, and receive precise, context-aware answers—all within a sleek, interactive Streamlit interface.
-🔍 Why GemmaDoc?
+**Document Q&A** · [Portfolio](https://github.com/krsatyam90/product-portfolio)
+
+Can a reader verify a PDF answer without rereading the entire document?
+
+```mermaid
+flowchart LR
+  A["PDF pages"] --> B["FAISS search"] --> C["Answer and excerpts"]
+  style A fill:#fff2cb,stroke:#87532c,color:#241d18
+  style B fill:#ffcfba,stroke:#a23f20,color:#241d18
+  style C fill:#28221e,stroke:#28221e,color:#ffffff
+```
+
+**Suggested evaluation** — Check whether a reviewer can locate the supporting passage. Track unsupported claims and retrieval misses separately.
+
+Ask questions about uploaded PDFs and inspect the retrieved excerpts in Streamlit.
+## Why GemmaDoc?
 
     Manual Document Search is Outdated
     Parsing through large documents manually is time-consuming and inefficient. GemmaDoc automates this process, giving you instant insights.
@@ -12,7 +26,7 @@ Unleash the power of Generative AI and LangChain to transform how you interact w
     Interactive and Scalable
     With a user-friendly interface, GemmaDoc is perfect for researchers, professionals, and developers seeking streamlined document analysis.
 
-🛠 How It Works
+## How It Works
 Pipeline Overview
 
     Document Upload & Parsing
@@ -35,7 +49,7 @@ Pipeline Overview
     Answer Presentation
         View the answer along with the most relevant document snippets for transparency and reliability.
 
-🧰 What’s Under the Hood?
+## What’s Under the Hood?
 Key Technologies
 
     LangChain: The backbone for document loading, chunking, and chaining AI responses.
@@ -44,7 +58,7 @@ Key Technologies
     Streamlit: Delivers an intuitive and interactive web app interface.
     ngrok: Exposes the local app to the web, enabling seamless sharing and access.
 
-✨ Features
+## Features
 
     🗂 Document Upload
         Easily upload multiple PDFs for analysis.
@@ -61,7 +75,7 @@ Key Technologies
     🌐 Public Access
         Run the app anywhere using ngrok for remote sharing.
 
-🚀 Quick Start
+## Quick Start
 
     Clone the repository:
 
@@ -84,21 +98,18 @@ Use ngrok to expose your app:
 
     ngrok http 8501
 
-🤔 Use Cases
+## Use Cases
 
     Researchers: Analyze lengthy reports or research papers efficiently.
     Professionals: Quickly find critical insights from legal, financial, or technical documents.
     Developers: Explore how to integrate AI-driven Q&A into your workflows.
 
-📌 Future Enhancements
+## Future Enhancements
 
     Adding support for multiple file types (e.g., Word, Excel).
     Enhancing response accuracy with hybrid AI models.
     Implementing user authentication for secure access.
 
-📄 Contributing
+## Contributing
 
 We welcome contributions! Fork the repo, make your changes, and submit a pull request. Let’s make document interaction smarter together.
-📧 Contact
-
-Have questions or suggestions? Feel free to reach out at satyamgangwal.90@gmail.com.
